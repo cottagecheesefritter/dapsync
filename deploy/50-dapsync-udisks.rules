@@ -1,0 +1,25 @@
+// DapSync: let the DapSync container mount and power off the TempoTec V1.
+//
+// The container talks to udisks as the host user, but polkit only lets processes in a
+// desktop session mount drives without a password, and a container isn't in one.
+// This rule allows exactly two things, for exactly one drive (the V1) and one user:
+// mounting its card and powering it off after an eject. Unmounting needs no rule.
+//
+// Install (once):  sudo cp deploy/50-dapsync-udisks.rules /etc/polkit-1/rules.d/
+// Then replace USER_NAME below with the host user name (echo $USER). polkit reloads it at once.
+polkit.addRule(function (action, subject) {
+    var allowed = [
+        "org.freedesktop.udisks2.filesystem-mount",
+        "org.freedesktop.udisks2.filesystem-mount-other-seat",
+        "org.freedesktop.udisks2.power-off-drive",
+        "org.freedesktop.udisks2.power-off-drive-other-seat"
+    ];
+    var vendor = String(action.lookup("drive.vendor") || "").toLowerCase();
+    var model = String(action.lookup("drive.model") || "").toLowerCase();
+    if (allowed.indexOf(action.id) >= 0 &&
+        subject.user == "USER_NAME" &&
+        vendor.indexOf("tempotec") == 0 &&
+        model.indexOf("v1") == 0) {
+        return polkit.Result.YES;
+    }
+});

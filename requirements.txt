@@ -1,0 +1,8 @@
+fastapi==0.141.1
+uvicorn==0.53.0
+ytmusicapi==1.12.3
+mutagen==1.48.1
+pillow==12.3.0
+requests==2.34.2
+jeepney==0.9.0
+yt-dlp[default]==2026.8.19

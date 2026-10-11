@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DapSync</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=Silkscreen&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- Page backdrop: solid red, grey screentone,
+     a red-dotted band, and a white field with red scan stripes. Fixed, behind everything. -->
+<div class="backdrop" aria-hidden="true">
+  <i class="bd tone"></i><i class="bd reddots"></i><i class="bd paper"></i><i class="bd stripes"></i>
+  <svg class="bd-lines" width="100%" height="100%">
+    <line x1="0" y1="52%" x2="36%" y2="100%"/>
+    <line x1="66%" y1="0" x2="48%" y2="100%"/>
+    <line x1="80%" y1="0" x2="62%" y2="100%"/>
+    <line x1="68.48%" y1="64%" x2="100%" y2="64%"/>
+  </svg>
+</div>
+<header class="top">
+  <a class="brand" href="#" data-act="home">
+    <img src="logo.png" alt="" width="56" height="56">
+    <span><span class="brand-name">DapSync</span><span class="brand-sub">PLAYLIST LINK // MK-1</span></span>
+  </a>
+  <div class="wavebars" id="wavebars" aria-hidden="true"></div>
+  <div class="top-right" id="top-right"></div>
+</header>
+<div class="ticker" id="ticker"></div>
+<div class="banner" id="offline" hidden role="alert"><span class="tag">LINK</span><span>Lost connection to DapSync. Reconnecting…</span></div>
+<main id="main"><p class="label on-red">Connecting…</p></main>
+<div class="overlay" id="overlay" hidden></div>
+<script src="docs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

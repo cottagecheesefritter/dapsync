@@ -1,0 +1,28 @@
+services:
+  dapsync:
+    build: .
+    image: dapsync:local
+    container_name: dapsync
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DAPSYNC_UID: ${DAPSYNC_UID:-1000}
+      DAPSYNC_GID: ${DAPSYNC_GID:-1000}
+      DAPSYNC_HOST_MEDIA_ROOT: ${DAPSYNC_MEDIA_ROOT:?set DAPSYNC_MEDIA_ROOT in .env}
+    ports:
+      - "127.0.0.1:${DAPSYNC_PORT:-8484}:8484"
+    volumes:
+      # Card mounts made by udisks after the container starts must show up inside it.
+      - type: bind
+        source: ${DAPSYNC_MEDIA_ROOT}
+        target: /media
+        bind:
+          propagation: rslave
+      # udisks on the host: mount, unmount and power off the V1.
+      - /run/dbus/system_bus_socket:/run/dbus/system_bus_socket
+      - config:/config
+      - staging:/staging
+
+volumes:
+  config:
+  staging:
