@@ -65,3 +65,8 @@ docker compose run --rm --no-deps --entrypoint python -v ./tests:/tests:ro \
 The backend is `app/dapsync/` (FastAPI, SQLite in the `dapsync_config` volume); the UI is
 plain HTML/CSS/JS in `app/dapsync/web/`, with no build step. yt-dlp is upgraded on every
 container start.
+
+
+## Future updates
+- show the exact songs that are being added during a sync
+- if something became unavailable on yt music, it shouldn't be considered as "deleted", and should persist on v1
